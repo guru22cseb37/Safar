@@ -1,0 +1,84 @@
+.blind-access-bar {
+  background: #0f172a;
+  border: 2px solid #38bdf8;
+  border-radius: 16px;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+  min-width: 0;
+}
+
+.blind-access-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (max-width: 720px) {
+  .blind-access-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.blind-access-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 58px;
+  padding: 0.65rem 0.5rem;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.blind-access-btn:hover,
+.blind-access-btn:focus-visible {
+  background: #334155;
+  border-color: #facc15;
+  outline: none;
+}
+
+.blind-access-btn.is-active {
+  background: #facc15;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Global High-Contrast Accessibility Mode */
+html.safar-high-contrast body {
+  background: #000000 !important;
+  color: #ffffff !important;
+  font-size: 1.08rem;
+}
+
+html.safar-high-contrast .journey-card,
+html.safar-high-contrast .nearby-spots-panel,
+html.safar-high-contrast .nearby-spot-card {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #facc15 !important;
+}
+
+html.safar-high-contrast a,
+html.safar-high-contrast button {
+  outline-offset: 2px;
+}

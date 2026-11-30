@@ -35,6 +35,7 @@ import StopTipsPanel from '../components/journey/StopTipsPanel';
 import CrowdBusPanel from '../components/journey/CrowdBusPanel';
 import SafetyLandmarksPanel from '../components/journey/SafetyLandmarksPanel';
 import NearbySpotsPanel from '../components/journey/NearbySpotsPanel';
+import BlindAccessibilityBar from '../components/journey/BlindAccessibilityBar';
 import { formatDistanceLabel } from '../utils/geoUtils';
 import { getNearbyStops } from '../services/transitDataService';
 import { fetchRoadRouteEstimate } from '../services/osrmService';
@@ -322,6 +323,13 @@ export default function JourneyPage() {
                   : ' • Direct GPS coordinate tracking'}
               </p>
             </div>
+
+            <BlindAccessibilityBar
+              destinationName={selectedDestination.name}
+              currentArea={selectedDestination.area}
+              remainingKm={roadEstimate?.roadKm ?? remainingKm}
+              language={language}
+            />
 
             <div className="journey-distance-box">
               <span className="distance-caption">
