@@ -8,6 +8,9 @@
 
 **Never miss your bus stop again — in Chennai or anywhere across India.**
 
+### 🌐 Live App: [https://safar-nine-ebon.vercel.app/](https://safar-nine-ebon.vercel.app/)
+
+[![Live on Vercel](https://img.shields.io/badge/Live_App-safar--nine--ebon.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://safar-nine-ebon.vercel.app/)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-Express_4-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://expressjs.com/)
