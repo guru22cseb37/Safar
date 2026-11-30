@@ -1,18 +1,27 @@
 .search-page {
-  padding: var(--space-8) 0 var(--space-12);
+  padding: var(--space-6) 0 var(--space-12);
   background-color: var(--color-surface);
   min-height: calc(100vh - var(--header-height) - 160px);
+  overflow-x: clip;
 }
 
 .search-page-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
   align-items: start;
+}
+
+.search-page-grid > *,
+.search-col-main > *,
+.origin-controls > *,
+.search-filter-bar > * {
+  min-width: 0;
 }
 
 .search-col-main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 
@@ -24,20 +33,22 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .page-title {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: clamp(1.4rem, 5.5vw, 1.75rem);
   font-weight: 800;
   color: var(--color-navy-900);
+  line-height: 1.2;
 }
 
 .page-subtitle {
   margin: var(--space-2) 0 0;
   color: var(--color-text-secondary);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
+  overflow-wrap: break-word;
 }
 
 .inline-data-link {
@@ -55,8 +66,12 @@
   gap: 0.5rem;
 }
 
+.stop-row-actions .btn {
+  flex: 1 1 125px;
+}
+
 .stop-origin-btn {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0.45rem 0.75rem;
   font-size: 0.85rem;
 }
@@ -65,8 +80,11 @@
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: var(--space-5);
+  padding: var(--space-4);
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .panel-heading {
@@ -78,12 +96,15 @@
 
 .origin-controls {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
 .origin-select,
 .city-select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 48px;
   padding: 0.65rem 0.85rem;
   border: 1.5px solid var(--color-border-strong);
@@ -91,6 +112,7 @@
   background-color: var(--color-surface);
   color: var(--color-navy-900);
   font-size: 0.95rem;
+  text-overflow: ellipsis;
 }
 
 .inline-alert {
@@ -124,7 +146,7 @@
 
 .search-filter-bar {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
@@ -251,6 +273,7 @@
 .stop-result-name {
   font-weight: 700;
   color: var(--color-navy-900);
+  overflow-wrap: anywhere;
 }
 
 .stop-result-meta {
@@ -258,6 +281,8 @@
   padding-left: 1.5rem;
   font-size: 0.86rem;
   color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Right Summary Column */
