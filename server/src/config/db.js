@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { env } from './env.js';
 
 let dbConnected = false;
+let connectionPromise = null;
 
 export function isDatabaseConnected() {
   return dbConnected && mongoose.connection.readyState === 1;
@@ -16,6 +17,10 @@ export async function connectDatabase() {
     return false;
   }
 
+  if (isDatabaseConnected()) {
+    return true;
+  }
+
   try {
     await mongoose.connect(env.mongodbUri, {
       serverSelectionTimeoutMS: 8000,
@@ -28,4 +33,19 @@ export async function connectDatabase() {
     dbConnected = false;
     return false;
   }
+}
+
+/**
+ * Lazy singleton connection guard for serverless runtimes (e.g. Vercel).
+ */
+export async function ensureDatabaseConnected() {
+  if (!env.mongodbUri) return false;
+  if (isDatabaseConnected()) return true;
+
+  if (!connectionPromise) {
+    connectionPromise = connectDatabase().finally(() => {
+      connectionPromise = null;
+    });
+  }
+  return connectionPromise;
 }

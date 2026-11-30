@@ -1,14 +1,15 @@
 import { env } from './config/env.js';
-import { connectDatabase } from './config/db.js';
+import { ensureDatabaseConnected } from './config/db.js';
 import { createApp } from './app.js';
 
-async function bootstrap() {
-  await connectDatabase();
-  const app = createApp();
+const app = createApp();
 
-  app.listen(env.port, () => {
-    console.log(`[Safar API] Listening on http://localhost:${env.port}`);
+if (!env.isVercel && env.nodeEnv !== 'test') {
+  ensureDatabaseConnected().finally(() => {
+    app.listen(env.port, () => {
+      console.log(`[Safar API] Listening on http://localhost:${env.port}`);
+    });
   });
 }
 
-bootstrap();
+export default app;
