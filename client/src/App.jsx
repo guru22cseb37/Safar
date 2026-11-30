@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import Layout from './components/layout/Layout';
+import SplashScreen from './components/common/SplashScreen';
 import HomePage from './pages/HomePage';
 
 const SearchPage = lazy(() => import('./pages/SearchPage'));
@@ -28,8 +29,17 @@ function PageLoader() {
 }
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(() => {
+    try {
+      return sessionStorage.getItem('safar_splash_shown') !== '1';
+    } catch {
+      return true;
+    }
+  });
+
   return (
     <AppProvider>
+      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
       <Layout>
         <Suspense fallback={<PageLoader />}>
           <Routes>

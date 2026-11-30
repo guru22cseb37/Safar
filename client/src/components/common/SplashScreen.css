@@ -1,0 +1,54 @@
+.safar-splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #070b14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.45s ease-out;
+}
+
+.safar-splash-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.safar-splash-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+
+.safar-splash-skip {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  z-index: 10000;
+  padding: 0.5rem 1.1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.safar-splash-skip:hover,
+.safar-splash-skip:focus-visible {
+  background: rgba(30, 41, 59, 0.92);
+  transform: scale(1.03);
+  outline: none;
+}
+
+.safar-splash-skip:active {
+  transform: scale(0.97);
+}
