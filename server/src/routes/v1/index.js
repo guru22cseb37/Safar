@@ -21,6 +21,7 @@ import {
   createSightingHandler,
   getNearbySafetyHandler,
   getNearbyLandmarksHandler,
+  getNearbyPlacesHandler,
 } from '../../controllers/sightingController.js';
 import { requireAdminApiKey } from '../../middleware/adminAuth.js';
 import { adminRateLimiter } from '../../middleware/rateLimiter.js';
@@ -41,6 +42,7 @@ router.get('/sightings', getSightingsHandler);
 router.post('/sightings', adminRateLimiter, createSightingHandler);
 router.get('/safety/nearby', getNearbySafetyHandler);
 router.get('/landmarks/nearby', getNearbyLandmarksHandler);
+router.get('/places/nearby', getNearbyPlacesHandler);
 
 // Admin & optional n8n automation endpoints
 router.post('/admin/stops/import', adminRateLimiter, requireAdminApiKey, importStopsHandler);

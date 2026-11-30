@@ -270,3 +270,66 @@ export async function getNearbyLandmarksHandler(req, res, next) {
     return next(err);
   }
 }
+
+const NEARBY_PLACE_CATEGORY_QUERIES = {
+  hotels: [
+    { q: 'hotel', tag: 'hotel' },
+    { q: 'guest house', tag: 'hotel' },
+    { q: 'lodge', tag: 'hotel' },
+  ],
+  food: [
+    { q: 'restaurant', tag: 'food' },
+    { q: 'cafe', tag: 'cafe' },
+    { q: 'bakery', tag: 'cafe' },
+    { q: 'fast food', tag: 'food' },
+  ],
+  hospitals: [
+    { q: 'hospital', tag: 'hospital' },
+    { q: 'clinic', tag: 'hospital' },
+    { q: 'pharmacy', tag: 'hospital' },
+  ],
+  shopping: [
+    { q: 'clothing store', tag: 'shopping' },
+    { q: 'textiles', tag: 'shopping' },
+    { q: 'shopping mall', tag: 'shopping' },
+    { q: 'supermarket', tag: 'shopping' },
+  ],
+};
+
+export async function getNearbyPlacesHandler(req, res, next) {
+  try {
+    const lat = parseOptionalCoord(req.query.lat);
+    const lng = parseOptionalCoord(req.query.lng);
+    if (!isValidCoordinate(lat, lng)) {
+      return res.status(400).json({ error: 'Valid lat and lng coordinates are required.' });
+    }
+
+    const rawCategory = String(req.query.category || 'all').toLowerCase().trim();
+    const queries =
+      NEARBY_PLACE_CATEGORY_QUERIES[rawCategory] || [
+        { q: 'hotel', tag: 'hotel' },
+        { q: 'restaurant', tag: 'food' },
+        { q: 'cafe', tag: 'cafe' },
+        { q: 'hospital', tag: 'hospital' },
+        { q: 'clothing store', tag: 'shopping' },
+        { q: 'shopping mall', tag: 'shopping' },
+      ];
+
+    const places = await queryNominatimPoi({
+      lat,
+      lng,
+      queries,
+      radiusKm: 4,
+      limit: 24,
+    });
+
+    return res.json({
+      source: 'openstreetmap-live',
+      category: rawCategory,
+      count: places.length,
+      places,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}

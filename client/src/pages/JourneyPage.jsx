@@ -34,6 +34,7 @@ import ConductorCardModal from '../components/journey/ConductorCardModal';
 import StopTipsPanel from '../components/journey/StopTipsPanel';
 import CrowdBusPanel from '../components/journey/CrowdBusPanel';
 import SafetyLandmarksPanel from '../components/journey/SafetyLandmarksPanel';
+import NearbySpotsPanel from '../components/journey/NearbySpotsPanel';
 import { formatDistanceLabel } from '../utils/geoUtils';
 import { getNearbyStops } from '../services/transitDataService';
 import { fetchRoadRouteEstimate } from '../services/osrmService';
@@ -695,6 +696,12 @@ export default function JourneyPage() {
               currentCoords={tracker.currentCoords}
               remainingKm={roadEstimate?.roadKm ?? remainingKm}
               busType={selectedBusType}
+            />
+
+            <NearbySpotsPanel
+              lat={selectedDestination?.lat ?? tracker.currentCoords?.lat}
+              lng={selectedDestination?.lng ?? tracker.currentCoords?.lng}
+              locationLabel={selectedDestination?.name || 'your current location'}
             />
 
             <div className="journey-card">

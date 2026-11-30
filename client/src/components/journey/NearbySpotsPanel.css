@@ -1,0 +1,202 @@
+.nearby-spots-panel {
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 16px;
+  padding: 1.15rem;
+  margin-top: 1.25rem;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.nearby-spots-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.nearby-spots-header h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-text, #0f172a);
+}
+
+.nearby-spots-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+  color: var(--color-text-muted, #64748b);
+  overflow-wrap: anywhere;
+}
+
+.nearby-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border, #cbd5e1);
+  background: var(--color-bg, #f8fafc);
+  color: var(--color-text, #0f172a);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nearby-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.nearby-category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.nearby-pill {
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border, #cbd5e1);
+  background: #ffffff;
+  color: var(--color-text, #334155);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.nearby-pill.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.nearby-spots-loading,
+.nearby-spots-empty,
+.nearby-spots-error {
+  padding: 1rem;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: var(--color-text-muted, #475569);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.nearby-spots-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  margin-bottom: 0.75rem;
+}
+
+.nearby-spots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .nearby-spots-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nearby-spot-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  background: #ffffff;
+  min-width: 0;
+}
+
+.nearby-spot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nearby-spot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badge-hotel {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.badge-food {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.badge-cafe {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badge-hospital {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.badge-shopping {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.badge-default {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.nearby-spot-distance {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #059669;
+  white-space: nowrap;
+}
+
+.nearby-spot-name {
+  margin: 0.15rem 0 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--color-text, #0f172a);
+  overflow-wrap: anywhere;
+}
+
+.nearby-spot-area {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted, #64748b);
+  overflow-wrap: anywhere;
+}
+
+.nearby-spot-directions {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.nearby-spot-directions:hover {
+  text-decoration: underline;
+}
