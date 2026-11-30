@@ -83,7 +83,13 @@ export function estimateLiveSpeedKmh(samples, latestCoords) {
   if (dtHours <= 0 || dtHours > 0.05) return null;
 
   const distKm = calculateHaversineKm(prev.lat, prev.lng, latest.lat, latest.lng);
-  if (distKm === null || distKm < 0.015) return null;
+  const accuracyKm =
+    typeof latestCoords?.accuracyMeters === 'number' &&
+    Number.isFinite(latestCoords.accuracyMeters)
+      ? (latestCoords.accuracyMeters * 1.2) / 1000
+      : 0;
+  const minRealMoveKm = Math.max(0.025, accuracyKm);
+  if (distKm === null || distKm < minRealMoveKm) return null;
 
   const kmh = distKm / dtHours;
   return kmh >= 4 && kmh <= 110 ? kmh : null;
