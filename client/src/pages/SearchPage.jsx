@@ -17,6 +17,7 @@ import {
   Globe,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import VoiceSearchButton from '../components/common/VoiceSearchButton';
 import {
   CATEGORY_LABELS,
   calculateHaversineKm,
@@ -343,6 +344,9 @@ export default function SearchPage() {
                     <X size={17} />
                   </button>
                 )}
+                <VoiceSearchButton
+                  onResult={(text) => setQuery(text)}
+                />
               </div>
 
               <select

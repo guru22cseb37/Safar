@@ -12,6 +12,7 @@ import {
   Globe,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import VoiceSearchButton from '../common/VoiceSearchButton';
 import { CATEGORY_LABELS } from '../../utils/geoUtils';
 import { searchTransitStops } from '../../services/transitDataService';
 import { searchIndiaPlacesOnline } from '../../services/nominatimService';
@@ -205,6 +206,14 @@ export default function HeroSearch() {
                     <X size={18} />
                   </button>
                 )}
+                <VoiceSearchButton
+                  language={language}
+                  onResult={(text) => {
+                    setQuery(text);
+                    setDropdownOpen(true);
+                    inputRef.current?.focus();
+                  }}
+                />
               </div>
 
               {dropdownOpen && (
