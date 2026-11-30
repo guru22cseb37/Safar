@@ -1,0 +1,230 @@
+.map-page {
+  padding: var(--space-6) 0 var(--space-12);
+  background-color: var(--color-surface);
+  min-height: calc(100vh - var(--header-height) - 160px);
+}
+
+.map-page-stack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.map-top-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.map-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.map-title {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--color-navy-900);
+}
+
+.map-subtitle {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+.map-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.map-alert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+}
+
+.map-alert.is-error {
+  background-color: var(--color-red-100);
+  color: var(--color-red-700);
+  border: 1px solid #fecaca;
+}
+
+.map-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.map-sidebar-col {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.map-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.map-card-title {
+  margin: 0 0 var(--space-3);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.map-card-header .map-card-title {
+  margin: 0;
+}
+
+.map-clear-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: none;
+  background: transparent;
+  color: var(--color-blue-700);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-dest-details {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.map-dest-name {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.map-dest-name svg {
+  color: var(--color-green-700);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.map-dest-meta {
+  margin: 0;
+  padding-left: 1.5rem;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+.map-distance-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-green-50);
+  color: var(--color-green-700);
+  font-size: 0.9rem;
+}
+
+.map-route-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-blue-50);
+  color: var(--color-blue-900);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.map-route-clear {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.map-journey-btn {
+  margin-top: var(--space-2);
+  width: 100%;
+}
+
+.map-empty-note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+.map-stop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.map-stop-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  cursor: pointer;
+}
+
+.map-stop-item:hover {
+  border-color: var(--color-blue-700);
+  background-color: var(--color-blue-50);
+}
+
+.map-stop-item.is-active {
+  background-color: var(--color-blue-900);
+  border-color: var(--color-blue-900);
+  color: var(--color-white);
+}
+
+.map-stop-item-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.map-stop-item-meta {
+  font-size: 0.8rem;
+  opacity: 0.82;
+}
+
+@media (min-width: 960px) {
+  .map-top-bar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .map-layout-grid {
+    grid-template-columns: 1.55fr 1fr;
+  }
+}

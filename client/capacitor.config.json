@@ -1,0 +1,16 @@
+{
+  "appId": "in.safar.busalert",
+  "appName": "Safar",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0F172A"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_bus",
+      "iconColor": "#16A34A"
+    }
+  }
+}

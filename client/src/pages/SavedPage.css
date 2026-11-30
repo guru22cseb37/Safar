@@ -1,0 +1,224 @@
+.saved-page {
+  padding: var(--space-8) 0 var(--space-12);
+  background-color: var(--color-surface);
+  min-height: calc(100vh - var(--header-height) - 160px);
+}
+
+.saved-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.saved-col {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.saved-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--color-navy-900);
+}
+
+.saved-subtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+}
+
+.saved-quick-banner {
+  background-color: var(--color-blue-50);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.saved-quick-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-blue-900);
+  text-transform: uppercase;
+}
+
+.saved-quick-name {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.saved-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.saved-card-title {
+  margin: 0 0 var(--space-4);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.saved-label-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: var(--space-3);
+}
+
+.saved-label-pill {
+  min-height: 36px;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saved-label-pill.is-active {
+  background-color: var(--color-navy-900);
+  border-color: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.saved-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.saved-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.saved-search-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.9rem 0.65rem 2.5rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+}
+
+.saved-candidates-list {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.saved-candidate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.saved-candidate-row:last-child {
+  border-bottom: none;
+}
+
+.saved-candidate-row strong {
+  display: block;
+  font-size: 0.93rem;
+  color: var(--color-navy-900);
+}
+
+.saved-candidate-row span {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.saved-add-btn {
+  min-height: 40px;
+  padding: 0.4rem 0.75rem;
+}
+
+.saved-empty {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.94rem;
+}
+
+.saved-places-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.saved-place-item {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.saved-place-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.saved-remove-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-red-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.saved-place-name {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.saved-place-meta {
+  margin: 0.2rem 0 var(--space-3);
+  padding-left: 1.4rem;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+.saved-place-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+@media (min-width: 960px) {
+  .saved-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

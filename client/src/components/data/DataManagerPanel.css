@@ -1,0 +1,163 @@
+.data-mgr-stack {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.data-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.data-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-navy-900);
+  margin-bottom: var(--space-3);
+}
+
+.data-card-header h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.data-card-desc {
+  margin: 0 0 var(--space-4);
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+.dataset-status-box {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  margin-bottom: var(--space-3);
+}
+
+.dataset-status-box.is-ready {
+  border-left: 4px solid var(--color-green-600);
+}
+
+.dataset-status-box.is-warn {
+  background-color: var(--color-amber-100);
+  color: var(--color-amber-700);
+}
+
+.dataset-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: 0.35rem;
+}
+
+.dataset-meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+}
+
+.admin-stops-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 0.92rem;
+}
+
+.admin-clear-btn {
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.84rem;
+}
+
+.city-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.city-chip-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.city-chip-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--color-navy-900);
+}
+
+.city-chip-state {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.importer-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.importer-row-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.importer-field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.importer-field input[type='text'],
+.importer-field textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.importer-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.importer-feedback.is-success {
+  background-color: var(--color-green-100);
+  color: var(--color-green-700);
+}
+
+.importer-feedback.is-error {
+  background-color: var(--color-red-100);
+  color: var(--color-red-700);
+}
+
+@media (min-width: 640px) {
+  .importer-row-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

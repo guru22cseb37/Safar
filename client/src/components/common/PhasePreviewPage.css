@@ -1,0 +1,71 @@
+.phase-page {
+  padding: var(--space-8) 0 var(--space-12);
+  background-color: var(--color-surface);
+  min-height: calc(100vh - var(--header-height) - 180px);
+}
+
+.phase-card {
+  max-width: 760px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.phase-badge-row {
+  margin-bottom: var(--space-3);
+}
+
+.phase-title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--color-navy-900);
+}
+
+.phase-desc {
+  margin: 0 0 var(--space-5);
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.phase-highlight {
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blue-50);
+  border: 1px solid #bfdbfe;
+  color: var(--color-blue-900);
+}
+
+.phase-scope-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.phase-scope-heading {
+  margin: 0 0 var(--space-2);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.phase-scope-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+.phase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

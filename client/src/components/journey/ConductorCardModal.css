@@ -1,0 +1,133 @@
+.conductor-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background-color: var(--color-navy-950);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.conductor-card {
+  width: 100%;
+  max-width: 640px;
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.conductor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.conductor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-green-600);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.conductor-close-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.conductor-lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.conductor-lang-pill {
+  min-height: 38px;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.conductor-lang-pill.is-active {
+  background-color: var(--color-white);
+  color: var(--color-navy-900);
+  border-color: var(--color-white);
+}
+
+.conductor-display-box {
+  background-color: var(--color-white);
+  color: var(--color-navy-900);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.conductor-prompt {
+  margin: 0 0 var(--space-3);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-blue-900);
+}
+
+.conductor-stop-name {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--color-navy-900);
+}
+
+.conductor-local-name {
+  margin: var(--space-2) 0 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-green-700);
+}
+
+.conductor-area-meta {
+  margin: var(--space-3) 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.conductor-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.conductor-speak-btn,
+.conductor-done-btn {
+  min-height: 54px;
+  font-size: 1.05rem;
+}
+
+@media (min-width: 600px) {
+  .conductor-actions {
+    grid-template-columns: 2fr 1fr;
+  }
+}

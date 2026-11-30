@@ -1,0 +1,207 @@
+.transit-map-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.transit-map-frame {
+  position: relative;
+  width: 100%;
+  height: var(--map-height, 440px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid var(--color-border-strong);
+  background-color: #e2e8f0;
+}
+
+.leaflet-host {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.map-tile-warning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-amber-100);
+  color: var(--color-amber-700);
+  border: 1px solid #fcd34d;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.map-retry-btn {
+  margin-left: auto;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-amber-700);
+  background-color: var(--color-white);
+  color: var(--color-amber-700);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Custom DivIcon Markers */
+.safar-div-icon {
+  background: transparent;
+  border: none;
+}
+
+.map-pin-user {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: rgba(37, 99, 235, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-pin-user-core {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: #2563eb;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.map-pin-stop {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 3px solid #1e3a8a;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+}
+
+.map-pin-route-stop {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #dbeafe;
+  border: 3.5px solid #1d4ed8;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+}
+
+.map-pin-dest {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background-color: #15803d;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.map-pin-origin {
+  width: 44px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+/* Popup inside Leaflet */
+.map-popup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 185px;
+}
+
+.map-popup-badge {
+  align-self: flex-start;
+  padding: 0.12rem 0.45rem;
+  border-radius: 9999px;
+  background-color: #fef3c7;
+  color: #b45309;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.map-popup-title {
+  font-size: 0.92rem;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.map-popup-meta {
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.map-popup-btn {
+  margin-top: 0.25rem;
+  min-height: 36px;
+  padding: 0.4rem 0.7rem;
+  border: none;
+  border-radius: 0.45rem;
+  background-color: #15803d;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-popup-btn:hover {
+  background-color: #166534;
+}
+
+/* Mobile-Friendly Floating Controls */
+.map-controls {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 1.25rem;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.map-ctrl-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  color: var(--color-navy-900);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.map-ctrl-btn:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-navy-900);
+}
+
+.map-recenter-btn {
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+  border-color: var(--color-navy-900);
+}
+
+.map-recenter-btn:hover {
+  background-color: var(--color-blue-900);
+}
