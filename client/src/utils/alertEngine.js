@@ -133,6 +133,7 @@ export const HIGHWAY_ALERT_CONFIG = {
 
 export function createInitialAlertEngineState() {
   return {
+    initialDistanceKm: null,
     triggeredIds: [],
     pendingCounts: {},
     minDistanceKm: null,
@@ -206,6 +207,10 @@ export function evaluateAlertStep({
   const triggeredSet = new Set(engineState.triggeredIds);
   const nextPending = { ...engineState.pendingCounts };
   const newlyTriggered = [];
+  const initialDistanceKm =
+    engineState.initialDistanceKm === null
+      ? distanceKm
+      : engineState.initialDistanceKm;
 
   // Evaluate enabled thresholds from closest (arrival) to furthest (5 km)
   // so that if a passenger crosses multiple zones at once, the most urgent alert leads.
@@ -215,6 +220,11 @@ export function evaluateAlertStep({
 
   for (const threshold of orderedThresholds) {
     if (triggeredSet.has(threshold.id)) {
+      continue;
+    }
+
+    // For short trips (e.g. 4 km total), skip early-warning thresholds >= starting distance
+    if (!threshold.isArrival && threshold.distanceKm >= initialDistanceKm) {
       continue;
     }
 
@@ -276,7 +286,11 @@ export function evaluateAlertStep({
       distanceKm >=
         engineState.minDistanceKm + (config.passedDetectionReboundKm ?? 0.45);
 
-    if (hasPassedRouteStop || reboundedPastBuffer) {
+    const isWithinPassedZone =
+      approachedCloseEnough ||
+      distanceKm <= (config.passedDetectionMinApproachKm ?? 1.2);
+
+    if ((hasPassedRouteStop && isWithinPassedZone) || reboundedPastBuffer) {
       nextPassedPending += 1;
       if (nextPassedPending >= requiredReadings) {
         nextPassedTriggered = true;
@@ -316,6 +330,7 @@ export function evaluateAlertStep({
 
   return {
     nextState: {
+      initialDistanceKm,
       triggeredIds: Array.from(triggeredSet),
       pendingCounts: nextPending,
       minDistanceKm: nextMinDistanceKm,
