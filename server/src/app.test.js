@@ -93,4 +93,33 @@ describe('Safar REST API (v1)', () => {
     expect(upvoteRes.status).toBe(200);
     expect(upvoteRes.body.tip.helpfulCount).toBe(1);
   });
+
+  it('creates and fetches crowd-sourced live bus sightings and validates safety/landmark queries', async () => {
+    const createSighting = await request(app)
+      .post('/api/v1/sightings')
+      .send({
+        routeNumber: '21G',
+        stopName: 'Guindy',
+        heading: 'Broadway',
+        city: 'Chennai',
+        crowdLevel: 'seats_free',
+        busType: 'ordinary',
+        lat: 13.0085,
+        lng: 80.2127,
+      });
+    expect(createSighting.status).toBe(201);
+    expect(createSighting.body.sighting.routeNumber).toBe('21G');
+
+    const listSightings = await request(app).get(
+      '/api/v1/sightings?routeNumber=21G&lat=13.0085&lng=80.2127'
+    );
+    expect(listSightings.status).toBe(200);
+    expect(listSightings.body.sightings.length).toBeGreaterThan(0);
+
+    const badSafety = await request(app).get('/api/v1/safety/nearby?lat=999&lng=80');
+    expect(badSafety.status).toBe(400);
+
+    const badLandmark = await request(app).get('/api/v1/landmarks/nearby?lat=bad&lng=80');
+    expect(badLandmark.status).toBe(400);
+  });
 });

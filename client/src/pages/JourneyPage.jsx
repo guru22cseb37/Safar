@@ -23,6 +23,7 @@ import {
   AlarmClock,
   Share2,
   UserCheck,
+  ArrowLeftRight,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useJourneyTracker } from '../hooks/useJourneyTracker';
@@ -31,8 +32,11 @@ import GpsSimulatorPanel from '../components/journey/GpsSimulatorPanel';
 import AlertSettingsPanel from '../components/journey/AlertSettingsPanel';
 import ConductorCardModal from '../components/journey/ConductorCardModal';
 import StopTipsPanel from '../components/journey/StopTipsPanel';
+import CrowdBusPanel from '../components/journey/CrowdBusPanel';
+import SafetyLandmarksPanel from '../components/journey/SafetyLandmarksPanel';
 import { formatDistanceLabel } from '../utils/geoUtils';
 import { getNearbyStops } from '../services/transitDataService';
+import { fetchRoadRouteEstimate } from '../services/osrmService';
 import {
   unlockAudio,
   playAlertChime,
@@ -71,6 +75,7 @@ export default function JourneyPage() {
     selectedOrigin,
     selectedDestination,
     selectedRoute,
+    swapOriginAndDestination,
     locationState,
     alertConfig,
     updateAlertConfig,
@@ -84,6 +89,8 @@ export default function JourneyPage() {
   const [conductorOpen, setConductorOpen] = useState(false);
   const [shareFeedback, setShareFeedback] = useState(null);
   const [alarmDismissedAlertId, setAlarmDismissedAlertId] = useState(null);
+  const [selectedBusType, setSelectedBusType] = useState('ordinary');
+  const [roadEstimate, setRoadEstimate] = useState(null);
 
   const tracker = useJourneyTracker({
     destination: selectedDestination,
@@ -132,6 +139,38 @@ export default function JourneyPage() {
     activeAlert,
     notificationChannels.soundEnabled,
     notificationChannels.vibrationEnabled,
+  ]);
+
+  // Fetch live OSRM road distance & bus-adjusted ETA
+  useEffect(() => {
+    const refPoint = tracker.currentCoords || selectedOrigin;
+    if (!refPoint || !selectedDestination) {
+      setRoadEstimate(null);
+      return undefined;
+    }
+
+    let cancelled = false;
+    fetchRoadRouteEstimate({
+      fromLat: refPoint.lat,
+      fromLng: refPoint.lng,
+      toLat: selectedDestination.lat,
+      toLng: selectedDestination.lng,
+      liveSpeedKmh: tracker.liveSpeedKmh,
+    }).then((estimate) => {
+      if (!cancelled) setRoadEstimate(estimate);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    tracker.currentCoords?.lat,
+    tracker.currentCoords?.lng,
+    tracker.liveSpeedKmh,
+    selectedOrigin?.lat,
+    selectedOrigin?.lng,
+    selectedDestination?.lat,
+    selectedDestination?.lng,
   ]);
 
   const handleStartJourney = async () => {
@@ -298,6 +337,12 @@ export default function JourneyPage() {
                     Straight-line: {formatDistanceLabel(straightKm)}
                   </span>
                 )}
+              {roadEstimate && (
+                <span className="distance-sub">
+                  Road: {formatDistanceLabel(roadEstimate.roadKm)} ·{' '}
+                  {roadEstimate.etaLabel}
+                </span>
+              )}
               <span className="distance-sub">
                 Next Alert:{' '}
                 {nextAlert
@@ -404,6 +449,18 @@ export default function JourneyPage() {
               <Share2 size={16} aria-hidden="true" />
               <span>Share ETA</span>
             </button>
+
+            {selectedOrigin && !selectedOrigin.isGps && (
+              <button
+                type="button"
+                className="quick-channel-pill is-tool"
+                onClick={swapOriginAndDestination}
+                title="Swap starting stop and destination for return trip"
+              >
+                <ArrowLeftRight size={16} aria-hidden="true" />
+                <span>Return Trip</span>
+              </button>
+            )}
           </div>
 
           {shareFeedback && (
@@ -625,6 +682,20 @@ export default function JourneyPage() {
             )}
 
             <StopTipsPanel stop={selectedDestination} />
+
+            <CrowdBusPanel
+              destination={selectedDestination}
+              selectedRoute={selectedRoute}
+              currentCoords={tracker.currentCoords}
+              onBusTypeChange={setSelectedBusType}
+            />
+
+            <SafetyLandmarksPanel
+              destination={selectedDestination}
+              currentCoords={tracker.currentCoords}
+              remainingKm={roadEstimate?.roadKm ?? remainingKm}
+              busType={selectedBusType}
+            />
 
             <div className="journey-card">
               <h2 className="journey-card-title">

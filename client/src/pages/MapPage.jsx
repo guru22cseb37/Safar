@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   LocateFixed,
@@ -10,6 +10,7 @@ import {
   X,
   Bookmark,
   Compass,
+  TrainFront,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import TransitMap from '../components/map/TransitMap';
@@ -24,6 +25,10 @@ import {
   getTransitUpcomingStops,
   calculateTransitRouteDistanceKm,
 } from '../services/transitDataService';
+import {
+  MAJOR_INDIA_HUBS,
+  fetchMultimodalHubsNear,
+} from '../services/multimodalService';
 import './MapPage.css';
 
 export default function MapPage() {
@@ -46,6 +51,28 @@ export default function MapPage() {
     nearbyStopsState,
     loadNearbyBusStopsAt,
   } = useApp();
+
+  const [multimodalHubs, setMultimodalHubs] = useState([]);
+  const [multimodalLoading, setMultimodalLoading] = useState(false);
+  const [activeCityHubId, setActiveCityHubId] = useState(null);
+
+  const loadMultimodalAround = async (lat, lng) => {
+    setMultimodalLoading(true);
+    try {
+      const hubs = await fetchMultimodalHubsNear({ lat, lng, radiusKm: 8, limit: 14 });
+      setMultimodalHubs(hubs);
+    } catch {
+      setMultimodalHubs([]);
+    } finally {
+      setMultimodalLoading(false);
+    }
+  };
+
+  const handleExploreCityHub = (hub) => {
+    setActiveCityHubId(hub.id);
+    loadNearbyBusStopsAt(hub.lat, hub.lng);
+    loadMultimodalAround(hub.lat, hub.lng);
+  };
 
   const routeStops = useMemo(() => {
     if (!selectedRoute || !selectedDestination) return [];
@@ -108,10 +135,11 @@ export default function MapPage() {
       45
     );
     const merged = new Map();
+    for (const h of multimodalHubs) merged.set(h.id, h);
     for (const s of nearbyStopsState.stops) merged.set(s.id, s);
     for (const s of localNearby) merged.set(s.id, s);
     return Array.from(merged.values());
-  }, [allStops, nearbyStopsState.stops, mapCenterRef.lat, mapCenterRef.lng]);
+  }, [allStops, multimodalHubs, nearbyStopsState.stops, mapCenterRef.lat, mapCenterRef.lng]);
 
   const nearbySidebarStops = useMemo(() => {
     const sourceList =
@@ -192,11 +220,36 @@ export default function MapPage() {
                   : t.searchBox.useLocationBtn}
               </span>
             </button>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => loadMultimodalAround(mapCenterRef.lat, mapCenterRef.lng)}
+              disabled={multimodalLoading}
+            >
+              <TrainFront size={18} aria-hidden="true" />
+              <span>
+                {multimodalLoading ? 'Loading Metro/Rail...' : 'Show Metro & Rail Hubs'}
+              </span>
+            </button>
             <Link to="/search" className="btn btn-outline">
               <Search size={18} aria-hidden="true" />
               <span>Search &amp; Routes</span>
             </Link>
           </div>
+        </div>
+
+        <div className="map-city-bar" role="group" aria-label="Explore transit across Indian cities">
+          {MAJOR_INDIA_HUBS.map((hub) => (
+            <button
+              key={hub.id}
+              type="button"
+              className={`map-city-pill ${activeCityHubId === hub.id ? 'is-active' : ''}`}
+              onClick={() => handleExploreCityHub(hub)}
+              title={hub.transitLabel}
+            >
+              {hub.name}
+            </button>
+          ))}
         </div>
 
         {locationState.status === 'error' && locationState.errorKey && (

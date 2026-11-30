@@ -16,6 +16,12 @@ import {
   createStopTipHandler,
   markTipHelpfulHandler,
 } from '../../controllers/tipController.js';
+import {
+  getSightingsHandler,
+  createSightingHandler,
+  getNearbySafetyHandler,
+  getNearbyLandmarksHandler,
+} from '../../controllers/sightingController.js';
 import { requireAdminApiKey } from '../../middleware/adminAuth.js';
 import { adminRateLimiter } from '../../middleware/rateLimiter.js';
 
@@ -29,6 +35,12 @@ router.get('/routes', getRoutes);
 router.get('/tips', getStopTipsHandler);
 router.post('/tips', adminRateLimiter, createStopTipHandler);
 router.post('/tips/:id/helpful', adminRateLimiter, markTipHelpfulHandler);
+
+// Crowd-sourced live bus sightings, safety helpers & visual landmarks
+router.get('/sightings', getSightingsHandler);
+router.post('/sightings', adminRateLimiter, createSightingHandler);
+router.get('/safety/nearby', getNearbySafetyHandler);
+router.get('/landmarks/nearby', getNearbyLandmarksHandler);
 
 // Admin & optional n8n automation endpoints
 router.post('/admin/stops/import', adminRateLimiter, requireAdminApiKey, importStopsHandler);

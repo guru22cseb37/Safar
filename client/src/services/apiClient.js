@@ -108,3 +108,57 @@ export async function submitStopFeedback({ stopName, city, message }) {
   }
   return res.json();
 }
+
+export async function fetchCrowdSightings({ routeNumber = '', lat, lng } = {}) {
+  const params = new URLSearchParams();
+  if (routeNumber) params.set('routeNumber', routeNumber);
+  if (typeof lat === 'number' && typeof lng === 'number') {
+    params.set('lat', String(lat));
+    params.set('lng', String(lng));
+  }
+  try {
+    const res = await fetch(`${API_BASE}/sightings?${params.toString()}`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data.sightings) ? data.sightings : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function postCrowdSighting(payload) {
+  const res = await fetch(`${API_BASE}/sightings`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to share live bus sighting.');
+  }
+  return res.json();
+}
+
+export async function fetchSafetyPlacesApi({ lat, lng }) {
+  const params = new URLSearchParams({ lat: String(lat), lng: String(lng) });
+  const res = await fetch(`${API_BASE}/safety/nearby?${params.toString()}`, {
+    signal: AbortSignal.timeout(9000),
+  });
+  if (!res.ok) {
+    throw new Error(`Safety lookup failed (HTTP ${res.status})`);
+  }
+  return res.json();
+}
+
+export async function fetchDestinationLandmarksApi({ lat, lng }) {
+  const params = new URLSearchParams({ lat: String(lat), lng: String(lng) });
+  const res = await fetch(`${API_BASE}/landmarks/nearby?${params.toString()}`, {
+    signal: AbortSignal.timeout(9000),
+  });
+  if (!res.ok) {
+    throw new Error(`Landmarks lookup failed (HTTP ${res.status})`);
+  }
+  return res.json();
+}

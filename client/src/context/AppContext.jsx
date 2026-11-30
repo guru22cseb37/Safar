@@ -254,6 +254,18 @@ export function AppProvider({ children }) {
     setSelectedRoute(null);
   }, []);
 
+  const swapOriginAndDestination = useCallback(() => {
+    if (!selectedDestination || !selectedOrigin || selectedOrigin.isGps) {
+      return false;
+    }
+    const prevOrigin = selectedOrigin;
+    const prevDest = selectedDestination;
+    setSelectedOrigin(prevDest);
+    setSelectedDestination(prevOrigin);
+    setSelectedRoute(null);
+    return true;
+  }, [selectedDestination, selectedOrigin]);
+
   const clearRecents = useCallback(() => {
     setRecentDestinations(clearRecentDestinations());
   }, []);
@@ -486,6 +498,7 @@ export function AppProvider({ children }) {
         selectedRoute,
         selectRoute,
         clearRoute,
+        swapOriginAndDestination,
         recentDestinations,
         clearRecents,
         savedPlaces,

@@ -14,7 +14,7 @@
 [![MongoDB Atlas](https://img.shields.io/badge/MongoDB-Atlas_2dsphere-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Leaflet](https://img.shields.io/badge/OpenStreetMap-Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
 [![PWA Ready](https://img.shields.io/badge/PWA-Offline_Ready-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
-[![Tests](https://img.shields.io/badge/Tests-38%20Passing-16A34A?style=for-the-badge)](#automated-testing)
+[![Tests](https://img.shields.io/badge/Tests-41%20Passing-16A34A?style=for-the-badge)](#automated-testing)
 
 [Features](#key-features) • [Pan-India Architecture](#pan-india-architecture) • [Quick Start](#quick-start) • [REST API](#rest-api-reference) • [Project Structure](#project-structure) • [Documentation](#documentation)
 
@@ -54,6 +54,9 @@ No login or account is required to start tracking.
 - **Conductor Helper Card**: Full-screen, high-contrast destination card showing the stop name in English and regional script so you can show the conductor cleanly inside a crowded/noisy bus.
 - **1-Tap Family Trip Share**: Generates an instant WhatsApp / Web Share message with your destination stop, remaining distance, and live map link.
 - **Crowd-Verified Passenger Exit Tips**: Community tips stored in MongoDB (e.g., *"Get down after the flyover, landmark on left"*) with one-tap upvote (`Helpful`).
+- **Live Crowd Bus Radar (Pan-India)**: 1-tap **"I'm On This Bus"** live passenger check-ins (`Seats Available` / `Standing Room` / `Very Crowded`) powered by MongoDB `BusSighting` 15-minute TTL expiry.
+- **True Road-Distance ETA (OSRM) & Visual Window Landmarks**: Combines OpenStreetMap road routing with live GPS speed and automatically highlights nearby hospitals, temples, metro stations, colleges & fuel stations within 700 m of your stop.
+- **Multimodal Metro + Rail Hubs & Fare Stage Estimator**: Quick city hub explorer across 8 major Indian cities (Bus + Metro + Rail stations), stage-based fare guidance (with Tamil Nadu **Vidiyal Payanam** indicator), 1-tap **Return Trip** swap, Night-Travel Police/Hospital SOS finder, and quick links to **Chennai One** / **CMRL**.
 - **Accessibility First**: Senior-friendly **Large Text** mode, **High Contrast** theme, **Reduced Motion** support, and keyboard/screen-reader semantics.
 
 ### Interactive Map, Offline PWA & Native Android Bridge
@@ -148,7 +151,7 @@ npm --prefix client test
 npm --prefix server test
 ```
 
-> **Latest verified results**: `32/32` client tests passing across 9 test files (`vitest`), `6/6` server tests passing in `server/src/app.test.js`, and clean Vite production bundle (`vite build`).
+> **Latest verified results**: `34/34` client tests passing across 10 test files (`vitest`), `7/7` server tests passing in `server/src/app.test.js`, and clean Vite production bundle (`vite build`).
 
 ---
 
@@ -166,6 +169,10 @@ Base prefix: `/api/v1`
 | `GET` | `/tips` | Fetch passenger exit tips for a stop |
 | `POST` | `/tips` | Submit a new crowd-verified stop tip *(rate-limited)* |
 | `POST` | `/tips/:id/helpful` | Upvote a helpful passenger tip *(rate-limited)* |
+| `GET` | `/sightings` | Live crowd-sourced bus sightings (`routeNumber`, `lat`, `lng`, 15-min TTL) |
+| `POST` | `/sightings` | Share live **"I'm On This Bus"** check-in & crowd level *(rate-limited)* |
+| `GET` | `/safety/nearby` | Nearest Police Stations & Hospitals around live bus GPS |
+| `GET` | `/landmarks/nearby` | Visual **"Look Out the Window"** landmarks within 700 m of destination |
 | `POST` | `/admin/stops/import` | Bulk import city stops (`x-api-key` required) |
 | `GET` | `/n8n/status` | Automation integration status |
 | `POST` | `/n8n/import-stops` | Scheduled GTFS/OSM stop ingestion webhook (`x-api-key` required) |
